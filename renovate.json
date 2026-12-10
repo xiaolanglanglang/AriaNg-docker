@@ -2,5 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update AriaNg version in the Dockerfile download URL",
+      "managerFilePatterns": [
+        "/^Dockerfile$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/mayswind/AriaNg/releases/download/(?<currentValue>[^/\\s]+)/AriaNg-[^/\\s]+\\.zip"
+      ],
+      "depNameTemplate": "mayswind/AriaNg",
+      "datasourceTemplate": "github-releases",
+      "autoReplaceStringTemplate": "https://github.com/mayswind/AriaNg/releases/download/{{{newValue}}}/AriaNg-{{{newValue}}}.zip"
+    }
   ]
 }
